@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: black;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            padding-bottom:15px ;
+        }
+        .navbar {
+  background: #1f2933;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 30px;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+a:hover{
+    background-color: skyblue;
+    padding: 11px;
+    border-radius: 5px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    }
+    
+    .card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px black ;
+    transition:.3s;
+    }
+    
+    .card:hover{
+    transform:translateY(-8px);
+    }
+    
+    .card h3{
+    color:skyblue;
+    margin-bottom:15px;
+    }
+    .logo{
+    height: 0cm;
+    width: 4cm;
+   
+}
+footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 2cm;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+      <div class="logo"><img src="gikonko.jpeg" alt=""></div>
+        <h1>G H C.</h1>
+        <nav>
+          <a href="Home.html">Home</a>
+          <a href="About.html">About</a>
+          <a href="Parternship.html">Parternship</a>
+          <a href="Services.html">Services</a>
+          <a href="Our doctors.html"> Our doctors</a>
+          <a href="Cuntact us.html">Contact us</a>
+        </nav>
+      </header>
+      <header>
+        <h1> Gikonko health center</h1>
+        <p>Style that speaks for you</p>
+    </header>
+    <section id="services">
+      <h2 class="section-title"> <center>Our doctors</center></h2>
+      
+      <div class="services">
+      
+      <div class="card">
+      <img src="download (19).jpg" alt="">
+      <p>
+      MURENZI Jules
+      </p>
+      <h3>General Treatment</h3>
+      </div>
+      
+      <div class="card">
+      <img src="download (17).jpg" alt="">
+      <p>
+      MURINZI Jean Luc
+      </p>
+      <h3>Laboratory Testing</h3>
+      </div>
+      
+      <div class="card">
+      <img src="vassination.jpg" alt="">
+      <p>
+      UWASE Divine
+      </p>
+      <h3>Vaccination</h3>
+      </div>
+      
+      <div class="card">
+      <img src="education.jpg" alt="">
+      <p>
+      NIYOMUNGERI Appolinar
+      </p>
+      <h3>Health Education</h3>
+      </div>
+      
+      </div>
+      </section>
+      <div>
+    <footer>
+      <p>&copy; 2026 Gikonko health center | All prepared by MURINZI Jean Luc</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buy Medicine - Gikonko Health Center</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+}
+
+
+header {background-color: black;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.search-box {
+    text-align: center;
+    margin: 20px;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Medicine cards */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+}
+
+.price {
+    color: skyblue;
+    font-weight: bold;
+}
+
+button {
+    background: #264653;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d3557;
+}
+
+/* Order form */
+.order-form {
+    background: white;
+    padding: 20px;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 10px;
+}
+
+.order-form input, .order-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Buy Medicine Online</h1>
+    <p>Gikonko Health Center Pharmacy</p>
+</header>
+
+<div class="search-box">
+    <input type="text" placeholder="Search medicine...">
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <img src="diclofenac 11.webp">
+        <h3>Diclofenac</h3>
+        <p>Pain relief & fever</p>
+        <p class="price">500 RWF</p>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="azithromycin antiboitic.webp">
+        <h3>Azithromycin</h3>
+        <p>Antibiotic</p>
+        <p class="price">1200 RWF</p>
+        <button>Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="antivilus.webp">
+        <h3>Oseltamivir</h3>
+        <p>Antivirals</p>
+        <p class="price">800 RWF</p>
+        <button>Buy Now</button>
+    </div>
+
+</div>
+
+<div class="order-form">
+    <h2>Place Your Order</h2>
+
+    <input type="text" placeholder="Full Name">
+    <input type="text" placeholder="Phone Number">
+    <input type="text" placeholder="Medicine Name">
+    <input type="number" placeholder="Quantity">
+    <textarea placeholder="Your Address"></textarea>
+
+    <button style="background:skyblue;">Submit Order</button>
+</div>
+    <script>
+
+// Get all Buy buttons
+const buttons = document.querySelectorAll(".card button");
+
+// Get form inputs
+const medicineInput = document.querySelector('input[placeholder="Medicine Name"]');
+
+// When user clicks Buy Now
+buttons.forEach(button => {
+    button.addEventListener("click", function() {
+        const card = this.parentElement;
+        const medicineName = card.querySelector("h3").innerText;
+
+        medicineInput.value = medicineName;
+
+        alert("You selected: " + medicineName);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+});
+
+
+// Form submission
+const submitBtn = document.querySelector('.order-form button');
+
+submitBtn.addEventListener("click", function() {
+    const name = document.querySelector('input[placeholder="Full Name"]').value;
+    const phone = document.querySelector('input[placeholder="Phone Number"]').value;
+    const medicine = document.querySelector('input[placeholder="Medicine Name"]').value;
+    const quantity = document.querySelector('input[placeholder="Quantity"]').value;
+    const address = document.querySelector('textarea').value;
+
+    if(name === "" || phone === "" || medicine === "" || quantity === "" || address === "") {
+        alert("❌ Please fill all fields!");
+        return;
+    }
+
+    alert("✅ Order placed successfully!\n\nMedicine: " + medicine + "\nQuantity: " + quantity);
+});
+
+
+// Search functionality
+const searchInput = document.querySelector(".search-box input");
+
+searchInput.addEventListener("keyup", function() {
+    const filter = this.value.toLowerCase();
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+
+        if(text.includes(filter)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+
+</script>
+</script>
+</body>
+</html>
